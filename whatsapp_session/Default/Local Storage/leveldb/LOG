@@ -1,0 +1,6 @@
+2026/04/16-00:50:48.073 455c Reusing MANIFEST C:\bolita-app\whatsapp_session\Default\Local Storage\leveldb/MANIFEST-000001
+2026/04/16-00:50:48.092 455c Recovering log #3
+2026/04/16-00:50:48.100 455c Reusing old log C:\bolita-app\whatsapp_session\Default\Local Storage\leveldb/000003.log 
+2026/04/16-00:51:48.126 6c Level-0 table #5: started
+2026/04/16-00:51:48.201 6c Level-0 table #5: 17551 bytes OK
+2026/04/16-00:51:48.269 6c Delete type=0 #3
