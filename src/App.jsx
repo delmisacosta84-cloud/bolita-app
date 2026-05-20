@@ -38,6 +38,45 @@ function formatearFecha(valor) {
 function limpiarDigitos(valor) {
   return valor.replace(/\D/g, "");
 }
+function obtenerDatosAutomaticos() {
+  const ahoraFlorida = new Date(
+    new Date().toLocaleString("en-US", { timeZone: "America/New_York" })
+  );
+
+  const year = ahoraFlorida.getFullYear();
+  const month = String(ahoraFlorida.getMonth() + 1).padStart(2, "0");
+  const day = String(ahoraFlorida.getDate()).padStart(2, "0");
+  const fechaISO = `${year}-${month}-${day}`;
+
+  const minutos =
+    ahoraFlorida.getHours() * 60 + ahoraFlorida.getMinutes();
+
+  if (minutos >= 1 && minutos <= 13 * 60) {
+    return { estado: "Georgia", turno: "Día", fechaISO };
+  }
+
+  if (minutos >= 13 * 60 + 1 && minutos <= 14 * 60) {
+    return { estado: "Florida", turno: "Día", fechaISO };
+  }
+
+  if (minutos >= 14 * 60 + 1 && minutos <= 18 * 60) {
+    return { estado: "New York", turno: "Día", fechaISO };
+  }
+
+  if (minutos >= 18 * 60 + 1 && minutos <= 21 * 60) {
+    return { estado: "Georgia", turno: "Tarde", fechaISO };
+  }
+
+  if (minutos >= 21 * 60 + 1 && minutos <= 22 * 60) {
+    return { estado: "Florida", turno: "Noche", fechaISO };
+  }
+
+  if (minutos >= 22 * 60 + 1 && minutos <= 23 * 60) {
+    return { estado: "New York", turno: "Noche", fechaISO };
+  }
+
+  return { estado: "Georgia", turno: "Noche", fechaISO };
+}
 
 const labelStyle = {
   display: "block",
@@ -88,9 +127,11 @@ const buttonBaseStyle = {
 };
 
 export default function App() {
-  const [estado, setEstado] = useState("Florida");
-  const [turno, setTurno] = useState("Día");
-  const [fechaISO, setFechaISO] = useState("");
+  const datosAutomaticos = useMemo(() => obtenerDatosAutomaticos(), []);
+
+  const [estado, setEstado] = useState(datosAutomaticos.estado);
+  const [turno, setTurno] = useState(datosAutomaticos.turno);
+  const [fechaISO, setFechaISO] = useState(datosAutomaticos.fechaISO);
   const [parte1, setParte1] = useState("");
   const [parte2, setParte2] = useState("");
   const [parte3, setParte3] = useState("");
